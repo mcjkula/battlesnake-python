@@ -29,11 +29,5 @@ Driven by an interest in competitive programming and game strategies, Battlesnak
 python main.py
 ```
 
-## Future Plans
-
-- Refine the current strategies for better performance. (Cap being 500ms)
-- Integrate reinforcement learning for adaptive gameplay.
-- Experiment with other popular game algorithms and see their impact on performance.
-
 ## License
 This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
