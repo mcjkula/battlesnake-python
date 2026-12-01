@@ -1,14 +1,20 @@
-from objects.additionals.direction import Direction
+import pytest
+from ormas_acceptance import run
+
+CODE = (
+    "import sys; from objects.additionals.direction import Direction; "
+    "print(Direction[sys.argv[1]].opposite.name)"
+)
 
 
-def test_opposite_of_each_direction():
-    assert Direction.LEFT.opposite is Direction.RIGHT
-    assert Direction.RIGHT.opposite is Direction.LEFT
-    assert Direction.UP.opposite is Direction.DOWN
-    assert Direction.DOWN.opposite is Direction.UP
-    assert Direction.NONE.opposite is Direction.NONE
-
-
-def test_opposite_twice_is_identity():
-    for direction in Direction:
-        assert direction.opposite.opposite is direction
+@pytest.mark.parametrize("name, expected", [
+    ("LEFT", "RIGHT"),
+    ("RIGHT", "LEFT"),
+    ("UP", "DOWN"),
+    ("DOWN", "UP"),
+    ("NONE", "NONE"),
+])
+def test_opposite_direction(name, expected):
+    observed = run(["python3", "-c", CODE, name])
+    assert observed["returncode"] == 0, observed["output"]
+    assert observed["output"].strip() == expected
